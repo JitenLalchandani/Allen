@@ -10,6 +10,17 @@ main {
   padding: 0;
 }
 
+.home-page,
+.section-page {
+  background-color: #f8fafc;
+  color: #111827;
+}
+
+.section-page-content {
+  padding: 48px 24px;
+  text-align: center;
+}
+
 .navbar {
   width: 100%;
   min-height: 128px;

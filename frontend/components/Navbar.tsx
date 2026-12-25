@@ -1,18 +1,17 @@
-import React from "react";
 import Link from "next/link";
 
-const NavBar = () => {
-  const links = [
-    ["Classroom Courses", "/classroom-courses", false],
-    ["Online Courses", "/online-courses", false],
-    ["Test Series", "/test-series", false],
-    ["Results", "/results", false],
-    ["Study Materials", "/study-materials", false],
-    ["Scholarships", "/scholarships", true],
-    ["ALLEN Store", "/allen-store", false],
-    ["More", "/more", false],
-  ];
+const links = [
+  ["Classroom Courses", "/classroom-courses", false],
+  ["Online Courses", "/online-courses", false],
+  ["Test Series", "/test-series", false],
+  ["Results", "/results", false],
+  ["Study Materials", "/study-materials", false],
+  ["Scholarships", "/scholarships", true],
+  ["ALLEN Store", "/allen-store", false],
+  ["More", "/more", false],
+] as const;
 
+export default function Navbar() {
   return (
     <nav className="navbar" aria-label="Main navigation">
       <div className="navbar-top">
@@ -41,14 +40,12 @@ const NavBar = () => {
 
       <div className="navbar-links">
         {links.map(([label, href, isNew]) => (
-          <Link className="nav-link main-nav-link" key={href as string} href={href as string}>
-            <span>{label as string}</span>
+          <Link className="nav-link main-nav-link" key={href} href={href}>
+            <span>{label}</span>
             {isNew && <span className="new-badge">NEW</span>}
           </Link>
         ))}
       </div>
     </nav>
   );
-};
-
-export default NavBar;
+}

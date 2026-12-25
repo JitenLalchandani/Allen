@@ -2,6 +2,14 @@
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Code organization
+
+- `frontend/app/` contains Next.js route entrypoints, layouts, styles, API Route Handlers, and the favicon.
+- `frontend/components/` and `frontend/views/` contain presentation components and page-level UI. `views/` is intentionally not named `pages/`, which Next.js reserves for the Pages Router. Frontend code must not import backend modules.
+- `frontend/public/` contains static assets.
+- `backend/` is reserved for server-side services, repositories, and domain types. Keep business rules out of route handlers and client components. There is no backend business logic or data access in the project yet.
+- Root configuration and package files run and configure the frontend app; application source remains inside `frontend/` or `backend/`.
+
 ## Getting Started
 
 First, run the development server:
@@ -18,7 +26,7 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Add or edit route entrypoints under `frontend/app/`; place reusable presentation in `frontend/components/` and `frontend/views/`. Implement future server-side logic in `backend/` and expose it through Route Handlers under `frontend/app/api/`.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
